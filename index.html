@@ -77,15 +77,24 @@ h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.08}
 .amb{position:absolute;top:0;left:0;right:0;height:760px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 20%,transparent);mask-image:linear-gradient(#000 20%,transparent)}
 .amb img{width:100%;height:100%;object-fit:cover;filter:blur(72px) saturate(1.25);opacity:.3;transform:scale(1.25)}
 
-/* studio: copy and options on the left, the real player pinned on the right */
-.studio{position:relative;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-areas:"copy preview" "build preview";column-gap:64px;align-items:start;padding:64px 0 96px}
-.copy{grid-area:copy}
-.preview{grid-area:preview;position:sticky;top:88px;min-width:0}
-.build{grid-area:build;min-width:0}
-.copy h1{font-size:clamp(38px,4.35vw,60px);font-weight:750;letter-spacing:-.04em;line-height:1}
-.copy .lede{margin-top:22px;font-size:18px;line-height:1.55;color:var(--ink-2)}
-.copy .lede b{color:var(--ink);font-weight:600}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+/* hero: one line of what it is, then the player */
+.hero{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;padding:56px 0 36px}
+.hero h1{font-size:clamp(34px,4vw,52px);font-weight:750;letter-spacing:-.04em;line-height:1.02}
+.hero .lede{margin-top:14px;font-size:18px;line-height:1.5;color:var(--ink-2)}
+.hero .lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+
+/* studio: the real player, and one panel beside it that holds the code and the options */
+.studio{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;padding-bottom:96px}
+.preview{min-width:0}
+.panel{position:relative;min-width:0;border:1px solid var(--hair);border-radius:var(--r-lg);background:rgba(20,20,22,.78)}
+.panel-in{position:absolute;inset:0;display:flex;flex-direction:column}
+.panel-tabs{display:flex;gap:2px;padding:8px;border-bottom:1px solid var(--hair-soft)}
+.panel-tabs button{flex:1;height:34px;border-radius:6px;font-size:14px;font-weight:600;color:var(--ink-3);transition:color .15s,background-color .15s}
+.panel-tabs button:hover{color:var(--ink)}
+.panel-tabs button.on{color:var(--ink);background:rgba(255,255,255,.09)}
+.pane{display:none;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:18px}
+.pane.on{display:block}
 
 /* the player */
 .stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 0 0 1px var(--hair),0 30px 80px -20px rgba(0,0,0,.8)}
@@ -112,20 +121,21 @@ h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.08}
 .pick.on img{box-shadow:0 0 0 2px var(--paper)}
 
 /* the snippet */
-.snip{margin-top:44px;border:1px solid var(--hair);border-radius:var(--r-lg);background:rgba(20,20,22,.78);overflow:hidden}
+.snip{margin-top:20px;border:1px solid var(--hair);border-radius:var(--r);background:rgba(0,0,0,.35);overflow:hidden}
 .snip-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 10px;border-bottom:1px solid var(--hair-soft)}
 .tabs{display:flex;gap:2px}
 .tabs button{height:30px;padding:0 11px;border-radius:6px;font-size:13.5px;font-weight:600;color:var(--ink-3);transition:color .15s,background-color .15s}
 .tabs button:hover{color:var(--ink)}
 .tabs button.on{color:var(--ink);background:rgba(255,255,255,.09)}
-.out-code{display:block;max-height:216px;font-size:12.5px;line-height:1.7;color:var(--ink-2);white-space:pre;overflow:auto;scrollbar-width:thin;padding:14px 16px}
+.out-code{display:block;max-height:260px;font-size:12.5px;line-height:1.7;color:var(--ink-2);white-space:pre;overflow:auto;scrollbar-width:thin;padding:14px 16px}
 
 /* option groups: flat rows, a name on the left, its control on the right */
-.grp{margin-top:44px}
+.grp{margin-top:32px}
+.pane>.grp:first-child{margin-top:0}
 .grp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--hair)}
 .grp-head h3{font-size:17px;letter-spacing:-.02em}
 .grp>p{margin-top:12px;font-size:14px;color:var(--ink-3)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,212px);align-items:center;gap:16px;min-height:58px;padding:11px 0;border-bottom:1px solid var(--hair-soft)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,176px);align-items:center;gap:16px;min-height:58px;padding:11px 0;border-bottom:1px solid var(--hair-soft)}
 .row.sw-row{grid-template-columns:minmax(0,1fr) auto}
 .row.stack{grid-template-columns:minmax(0,1fr)}
 .k{min-width:0}
@@ -185,11 +195,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.08}
 .feat p{margin-top:8px;font-size:15px;color:var(--ink-2)}
 .feat code,.qa code,.sec-head code,.duo code{font-size:.85em;color:var(--ink)}
 .duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
-.duo .sec-head p+p{margin-top:14px}
-.duo ul{list-style:none;margin-top:22px;border-top:1px solid var(--hair)}
-.duo li{padding:13px 0;border-bottom:1px solid var(--hair-soft);font-size:15px;color:var(--ink-2)}
-.duo li b{color:var(--ink);font-weight:600}
-.duo .btn{margin-top:28px}
+.duo .cta{margin-top:28px}
 .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;margin-top:40px}
 .qa div{padding:24px 0 26px;border-top:1px solid var(--hair)}
 .qa h3{font-size:17.5px;letter-spacing:-.015em}
@@ -241,11 +247,9 @@ table.ref .dir{font-size:13.5px;color:var(--ink-3);white-space:nowrap}
 
 /* responsive */
 @media(max-width:1080px){
-  .studio{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "preview" "build";padding:48px 0 72px}
-  .preview{position:static;margin-top:36px}
-  .copy h1{max-width:16ch}
-  .copy .lede{max-width:60ch}
-  .snip{margin-top:36px}
+  .studio{grid-template-columns:minmax(0,1fr);padding-bottom:72px}
+  .panel-in{position:static}
+  .pane{overflow:visible}
   .duo{grid-template-columns:minmax(0,1fr);gap:36px}
   .docs-wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:40px}
   .toc{position:static;display:flex;gap:6px;margin-inline:calc((100vw - 100%)/-2);padding-inline:calc((100vw - 100%)/2);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -260,11 +264,11 @@ table.ref .dir{font-size:13.5px;color:var(--ink-3);white-space:nowrap}
   :root{--shell:calc(100% - 32px)}
   .nav-in{height:56px}
   .nav-links a{padding:0 10px}
-  .studio{padding:36px 0 56px}
-  .copy .lede{font-size:17px;margin-top:18px}
-  .cta{margin-top:24px}
+  .hero{padding:32px 0 24px}
+  .hero .lede{font-size:17px}
+  .hero .cta{width:100%}
   .cta .btn{flex:1}
-  .preview{margin-top:30px}
+  .studio{padding-bottom:56px}
   .stage{border-radius:10px}
   .play-ring{width:60px;height:60px;margin:-30px 0 0 -30px}
   .ph-now{left:16px;right:16px;bottom:14px}
@@ -303,16 +307,18 @@ table.ref .dir{font-size:13.5px;color:var(--ink-3);white-space:nowrap}
 <main class="page active" id="page-home">
 <div class="amb" aria-hidden="true"><img id="amb" alt="" src="https://image.tmdb.org/t/p/w300/qVgZu5BTx6pu4owCvVOm4zjTfOi.jpg"></div>
 
-<div class="shell studio" id="play">
-  <div class="copy">
+<div class="shell hero">
+  <div>
     <h1>Movies, TV and anime in one iframe.</h1>
-    <p class="lede"><b>Free, with no API key and no signup.</b> One URL plays any title by its TMDB or AniList id, in a full player: adaptive streaming, subtitles, episodes and auto next.</p>
-    <div class="cta">
-      <button class="btn btn-paper" id="cta-copy" type="button">Copy embed code</button>
-      <a class="btn btn-ghost" href="/docs" data-page="docs">Read the docs</a>
-    </div>
+    <p class="lede"><b>Free. No API key, no signup.</b> One URL plays any title by its TMDB or AniList id.</p>
   </div>
+  <div class="cta">
+    <button class="btn btn-paper" id="cta-copy" type="button">Copy embed code</button>
+    <a class="btn btn-ghost" href="/docs" data-page="docs">Read the docs</a>
+  </div>
+</div>
 
+<div class="shell studio" id="play">
   <div class="preview">
     <div class="stage">
       <button class="placeholder" id="placeholder" type="button" aria-label="Play in the real player">
@@ -323,22 +329,16 @@ table.ref .dir{font-size:13.5px;color:var(--ink-3);white-space:nowrap}
       <iframe id="frame" title="VidRift player preview" style="display:none" allowfullscreen allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
     <div class="rail" id="picks" aria-label="Titles to try"></div>
-    <p class="stage-note">The real player from embed.vidrift.net, exactly as your visitors get it. Every option on this page reloads it.</p>
+    <p class="stage-note">This is the real player. Pick a title, or change an option and it reloads.</p>
   </div>
 
-  <div class="build" id="tune">
-    <div class="snip">
-      <div class="snip-head">
-        <div class="tabs" role="tablist" aria-label="Snippet format" id="out-tabs">
-          <button class="on" data-out="html" type="button">iframe</button>
-          <button data-out="url" type="button">URL</button>
-          <button data-out="react" type="button">React</button>
-        </div>
-        <button class="btn btn-ghost btn-sm" id="out-copy" type="button">Copy</button>
+  <div class="panel" id="tune">
+    <div class="panel-in">
+      <div class="panel-tabs" id="panel-tabs">
+        <button class="on" data-pane="code" type="button">Embed code</button>
+        <button data-pane="opts" type="button">Customise</button>
       </div>
-      <code class="out-code" id="out-code"></code>
-    </div>
-
+      <div class="pane on" id="pane-code">
     <section class="grp">
       <div class="grp-head">
         <h3>Title</h3>
@@ -356,8 +356,20 @@ table.ref .dir{font-size:13.5px;color:var(--ink-3);white-space:nowrap}
       </div>
       <p>Type any TMDB id and press Enter, or pick a title under the player.</p>
     </section>
-
-    <section class="grp">
+    <div class="snip">
+      <div class="snip-head">
+        <div class="tabs" role="tablist" aria-label="Snippet format" id="out-tabs">
+          <button class="on" data-out="html" type="button">iframe</button>
+          <button data-out="url" type="button">URL</button>
+          <button data-out="react" type="button">React</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="out-copy" type="button">Copy</button>
+      </div>
+      <code class="out-code" id="out-code"></code>
+    </div>
+      </div>
+      <div class="pane" id="pane-opts">
+        <section class="grp">
       <div class="grp-head"><h3>Branding</h3><button class="reset" id="tune-reset" type="button">Reset all</button></div>
       <label class="row"><span class="k"><b>Your name</b><code>brand</code></span><input type="text" id="t-brand" maxlength="28" placeholder="Acme Stream" autocomplete="off" spellcheck="false"></label>
       <div class="row"><span class="k"><b>Accent</b><code>brandColor</code></span>
@@ -374,7 +386,6 @@ table.ref .dir{font-size:13.5px;color:var(--ink-3);white-space:nowrap}
       <label class="row"><span class="k"><b>Loading art</b><code>poster</code></span><input type="url" id="t-poster" placeholder="https://…/backdrop.jpg" autocomplete="off" spellcheck="false"></label>
       <label class="row sw-row"><span class="k"><b>Watermark</b><small>Your logo in the corner while playing. Needs a logo.</small><code>watermark=1</code></span><span class="switch"><input type="checkbox" id="t-watermark" disabled><i></i></span></label>
     </section>
-
     <section class="grp">
       <div class="grp-head"><h3>Look</h3></div>
       <div class="row"><span class="k"><b>UI size</b><code>uiScale</code></span><div class="seg" id="t-scale"><button type="button" data-s="0.85">0.85</button><button type="button" class="on" data-s="">1</button><button type="button" data-s="1.25">1.25</button><button type="button" data-s="1.5">1.5</button></div></div>
@@ -382,14 +393,12 @@ table.ref .dir{font-size:13.5px;color:var(--ink-3);white-space:nowrap}
       <label class="row"><span class="k"><b>Font</b><code>font</code></span><select id="t-font"><option value="">Space Grotesk (default)</option><option>Inter</option><option>Roboto</option><option>Poppins</option><option>Montserrat</option><option>Bebas Neue</option><option>Oswald</option><option>Playfair Display</option><option>IBM Plex Sans</option></select></label>
       <label class="row sw-row"><span class="k"><b>Sentence-case labels</b><small>The player's small labels are uppercase by default.</small><code>caps=0</code></span><span class="switch"><input type="checkbox" id="t-caps"><i></i></span></label>
     </section>
-
     <section class="grp">
       <div class="grp-head"><h3>Playback</h3></div>
       <label class="row sw-row"><span class="k"><b>Start muted</b><small>Sound stays off until the viewer taps the speaker.</small><code>muted=1</code></span><span class="switch"><input type="checkbox" id="t-muted"><i></i></span></label>
       <label class="row sw-row"><span class="k"><b>Wait for a click</b><small>Load the source, show the first frame, play on tap.</small><code>autoplay=0</code></span><span class="switch"><input type="checkbox" id="t-noauto"><i></i></span></label>
       <label class="row"><span class="k"><b>Subtitles on in</b><code>sub</code></span><select id="t-sub"><option value="">Viewer's choice</option><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option><option value="it">Italian</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="id">Indonesian</option><option value="tr">Turkish</option><option value="ru">Russian</option><option value="ja">Japanese</option><option value="ko">Korean</option></select></label>
     </section>
-
     <section class="grp">
       <div class="grp-head"><h3>Buttons</h3></div>
       <label class="row sw-row"><span class="k"><b>Title bar</b><small>Title top-left in windowed mode too, not only in fullscreen.</small><code>showTitle=1</code></span><span class="switch"><input type="checkbox" id="t-showtitle"><i></i></span></label>
@@ -420,6 +429,8 @@ table.ref .dir{font-size:13.5px;color:var(--ink-3);white-space:nowrap}
         </div>
       </div>
     </section>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -427,74 +438,31 @@ table.ref .dir{font-size:13.5px;color:var(--ink-3);white-space:nowrap}
   <section class="sec" id="included">
     <div class="sec-head">
       <h2>Already in the player</h2>
-      <p>Nothing to install, build or switch on. Every embed gets all of it.</p>
+      <p>Nothing to install or switch on.</p>
     </div>
     <div class="feats">
-      <div class="feat"><h3>Adaptive streaming</h3><p>hls.js ships inside the iframe. Quality steps down on a bad connection and back up when it recovers.</p></div>
-      <div class="feat"><h3>Subtitles</h3><p>30+ languages picked up per title, with size, colour, background and timing controls. Viewers can upload their own file.</p></div>
-      <div class="feat"><h3>Episodes</h3><p>On TV and anime an Episodes button opens the seasons and episodes in the player. A pick swaps the iframe and keeps your parameters.</p></div>
-      <div class="feat"><h3>Auto next</h3><p>An Up Next card with the next episode's still appears as the credits start, and plays on after five seconds.</p></div>
-      <div class="feat"><h3>Skip intro</h3><p>A Skip button over intros, recaps and openings, from The Intro DB for TV and AniSkip for anime.</p></div>
-      <div class="feat"><h3>Servers</h3><p>Several sources per title with automatic failover. A server the viewer picks is remembered for that title, so a dub stays a dub.</p></div>
-      <div class="feat"><h3>Viewer controls</h3><p>Screen lock, Fit / Fill / Stretch, volume boost, playback speed, hold for 2x, picture in picture and Chromecast.</p></div>
-      <div class="feat"><h3>Pause card</h3><p>Eight seconds into a pause, the title, year, rating, genres and overview fade in over the frame.</p></div>
-      <div class="feat"><h3>Phones</h3><p>Touch controls, double tap to seek and bottom sheets for the menus. Or draw those sheets in your own UI.</p></div>
+      <div class="feat"><h3>Adaptive streaming</h3><p>Quality steps down on a bad connection and back up when it recovers.</p></div>
+      <div class="feat"><h3>Subtitles</h3><p>30+ languages per title, with size, colour and timing controls.</p></div>
+      <div class="feat"><h3>Episodes and auto next</h3><p>A season and episode list in the player, and an Up Next card at the credits.</p></div>
+      <div class="feat"><h3>Skip intro</h3><p>A Skip button over intros, recaps and anime openings.</p></div>
+      <div class="feat"><h3>Servers</h3><p>Several sources per title, with automatic failover.</p></div>
+      <div class="feat"><h3>Phones and casting</h3><p>Touch controls, double tap to seek, picture in picture and Chromecast.</p></div>
     </div>
   </section>
 
   <section class="sec" id="install">
     <div class="duo">
       <div class="sec-head">
-        <h2>One iframe is the integration</h2>
-        <p>Three URL shapes cover everything. Anime takes the TV shape with the show's TMDB id, or its AniList id if that is what your site has.</p>
-        <p>Every parameter is optional, and a bad value is ignored rather than treated as an error, so it never breaks playback.</p>
-        <a class="btn btn-ghost" href="/docs#params" data-page="docs">All parameters</a>
+        <h2>Three URLs cover everything</h2>
+        <p>Every parameter is optional, and a bad value is ignored, so it never breaks playback. Your page can follow progress and control the player by <code>postMessage</code>.</p>
+        <div class="cta">
+          <a class="btn btn-ghost" href="/docs#params" data-page="docs">All parameters</a>
+          <a class="btn btn-ghost" href="/docs#events" data-page="docs">Messages</a>
+        </div>
       </div>
-      <div>
-        <span class="cap">The three URLs</span>
-        <div class="codeblock"><button class="cp" type="button">Copy</button><pre>https://embed.vidrift.net/embed/movie/{tmdb_id}
+      <div class="codeblock"><button class="cp" type="button">Copy</button><pre>https://embed.vidrift.net/embed/movie/{tmdb_id}
 https://embed.vidrift.net/embed/tv/{tmdb_id}/{season}/{episode}
 https://embed.vidrift.net/embed/anilist/{anilist_id}/{episode}</pre></div>
-        <span class="cap">Responsive embed</span>
-        <div class="codeblock"><button class="cp" type="button">Copy</button><pre><span class="tk-tag">&lt;div</span> <span class="tk-atr">style</span>=<span class="tk-str">"position:relative;padding-bottom:56.25%;height:0"</span><span class="tk-tag">&gt;</span>
-  <span class="tk-tag">&lt;iframe</span> <span class="tk-atr">src</span>=<span class="tk-str">"https://embed.vidrift.net/embed/movie/438631"</span>
-    <span class="tk-atr">style</span>=<span class="tk-str">"position:absolute;inset:0;width:100%;height:100%;border:0"</span>
-    <span class="tk-atr">allowfullscreen allow</span>=<span class="tk-str">"autoplay; fullscreen"</span><span class="tk-tag">&gt;&lt;/iframe&gt;</span>
-<span class="tk-tag">&lt;/div&gt;</span></pre></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="messages">
-    <div class="duo">
-      <div class="sec-head">
-        <h2>Your page stays in charge</h2>
-        <p>The player reports what happens by <code>postMessage</code> and takes commands the same way. Use as much or as little as you need.</p>
-        <ul>
-          <li><b>Continue watching.</b> Progress arrives every five seconds; send the position back to resume.</li>
-          <li><b>Your own episode list.</b> Tell the player what is next and it follows your page.</li>
-          <li><b>Your own menus.</b> Read quality, audio, subtitles and servers, and set them from your UI.</li>
-          <li><b>Your own fullscreen.</b> Swap episodes without the viewer leaving fullscreen.</li>
-        </ul>
-        <a class="btn btn-ghost" href="/docs#events" data-page="docs">All messages</a>
-      </div>
-      <div>
-        <span class="cap">One listener, every event</span>
-        <div class="codeblock"><button class="cp" type="button">Copy</button><pre><span class="tk-key">window</span>.<span class="tk-fn">addEventListener</span>(<span class="tk-str">"message"</span>, (e) =&gt; {
-  <span class="tk-key">if</span> (e.origin !== <span class="tk-str">"https://embed.vidrift.net"</span>) <span class="tk-key">return</span>;
-  <span class="tk-key">switch</span> (e.data.type) {
-    <span class="tk-key">case</span> <span class="tk-str">"vidrift:progress"</span>: <span class="tk-fn">save</span>(e.data.tmdbId, e.data.currentTime); <span class="tk-key">break</span>;
-    <span class="tk-key">case</span> <span class="tk-str">"vidrift:ended"</span>:    <span class="tk-fn">markWatched</span>(e.data.tmdbId);         <span class="tk-key">break</span>;
-  }
-});</pre></div>
-        <span class="cap">Commands go the other way</span>
-        <div class="codeblock"><button class="cp" type="button">Copy</button><pre><span class="tk-key">const</span> <span class="tk-fn">send</span> = (msg) =&gt;
-  iframe.contentWindow.<span class="tk-fn">postMessage</span>(msg, <span class="tk-str">"https://embed.vidrift.net"</span>);
-
-<span class="tk-fn">send</span>({ type: <span class="tk-str">"vidrift:resume"</span>, currentTime: <span class="tk-key">812</span> });
-<span class="tk-fn">send</span>({ type: <span class="tk-str">"vidrift:set"</span>, quality: <span class="tk-str">"720p"</span>, subtitle: <span class="tk-str">"en"</span> });
-<span class="tk-fn">send</span>({ type: <span class="tk-str">"vidrift:pause"</span> });</pre></div>
-      </div>
     </div>
   </section>
 
@@ -938,6 +906,15 @@ iframe.<span class="tk-fn">addEventListener</span>(<span class="tk-str">"load"</
     });
   }
 
+  /* ── the panel beside the player: code or options ───────── */
+  var paneTabs = document.querySelectorAll('#panel-tabs button');
+  paneTabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      paneTabs.forEach(function (x) { x.classList.toggle('on', x === b); });
+      document.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'pane-' + b.dataset.pane); });
+    });
+  });
+
   $('yr').textContent = new Date().getFullYear();
 
   /* ══════════════════ the player + its options ════════════ */
@@ -947,12 +924,16 @@ iframe.<span class="tk-fn">addEventListener</span>(<span class="tk-str">"load"</
   // 2026-10-13: MovieBox (Orion) dropped Interstellar, and its fallback
   // stalled the demo. Keep picks to titles Orion carries. 2026-11-14: the
   // movie picks are titles with a 4K rung and several audio languages.
+  // 2026-12-02 (owner): every pick is a title BigBang holds at its best (4K movies, 1080p
+  // series), and the embed gives vidrift.net BigBang for exactly these ids (DEMO_BIGBANG in
+  // its server.js): change both lists together. The Rings of Power replaced Arcane (720p there):
+  // of 1,003 series checked, it is the only known one with a 4K rung (S1E1 and S1E2 only).
   var PICKS = [
     { kind: 'movie', id: 438631, t: 'Dune', b: '/qVgZu5BTx6pu4owCvVOm4zjTfOi.jpg', y: '2021' },
     { kind: 'movie', id: 550, t: 'Fight Club', b: '/c6OLXfKAk5BKeR6broC8pYiCquX.jpg', y: '1999' },
     { kind: 'movie', id: 27205, t: 'Inception', b: '/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg', y: '2010' },
+    { kind: 'tv', id: 84773, t: 'The Rings of Power', b: '/uVOcz7JBOuZxsx9IYpx6Ah174LX.jpg', y: '2022', s: 3 },
     { kind: 'tv', id: 1399, t: 'Game of Thrones', b: '/zZqpAXxVSBtxV9qPBcscfXBcL2w.jpg', y: '2011', s: 8 },
-    { kind: 'tv', id: 94605, t: 'Arcane', b: '/5cvnxEHT3e39DvT6ARw4GNCFrB0.jpg', y: '2021', s: 2 },
     { kind: 'anime', id: 1429, t: 'Attack on Titan', b: '/rqbCbjB19amtOtFQbb3K2lgm2zv.jpg', y: '2013', s: 4 }
   ];
   var KIND = { movie: 'Movie', tv: 'TV', anime: 'Anime' };
