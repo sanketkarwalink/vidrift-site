@@ -450,8 +450,8 @@ table.ref .dir{font-size:13.5px;color:var(--ink-3);white-space:nowrap}
     </div>
     <div class="shots">
       <div class="shot wide"><img src="/img/episodes.webp" width="1600" height="900" loading="lazy" alt="The player with its episode list open on the right while the video keeps playing"><h3>Every episode, without leaving the video</h3><p>Seasons, stills, runtimes and where the viewer stopped, in a drawer beside the picture. Up next takes over at the credits.</p></div>
-      <div class="shot"><img src="/img/subtitles.webp" width="1120" height="630" loading="lazy" alt="The audio and subtitles menu, with the audio languages on the left and subtitle languages on the right"><h3>Audio and subtitles together</h3><p>Switch the language of either in one menu. Size, colour, font and timing are one step further, and viewers can load a subtitle file of their own.</p></div>
-      <div class="shot"><img src="/img/settings.webp" width="1120" height="630" loading="lazy" alt="The settings menu listing quality, server, source, speed, picture, skip length and volume boost"><h3>One settings menu</h3><p>Quality, server, speed, picture size, skip length and volume boost, each showing what it is set to now.</p></div>
+      <div class="shot"><img src="/img/subtitles.webp" width="1120" height="630" loading="lazy" alt="The audio and subtitles menu, with the audio languages on the left and subtitle languages on the right"><h3>Audio and subtitles together</h3><p>Switch the language of either in one menu, with one row per subtitle language however many files there are. Style and timing are one step further, and viewers can load a subtitle file of their own.</p></div>
+      <div class="shot"><img src="/img/settings.webp" width="1120" height="630" loading="lazy" alt="The settings panel with tiles for quality, server, subtitles and audio, and rows for playback, sleep timer and subtitle style below"><h3>Settings at a glance</h3><p>Quality, server, subtitles and audio on four tiles that show what is playing now. Speed, picture size, skip length, volume boost and a sleep timer sit just below.</p></div>
     </div>
     <div class="feats">
       <div class="feat"><h3>Keeps playing</h3><p>Quality follows the connection, and when a source fails the next one takes over.</p></div>
@@ -645,8 +645,10 @@ https://embed.vidrift.net/embed/anilist/{anilist_id}/{episode}
     <h2 id="player">What viewers get</h2>
     <p>One row of controls under the timeline. On the left: play, back, forward and volume. On the right: next episode, episodes, audio and subtitles, settings, picture in picture, cast and full screen. The title sits over the timeline. A button that has nothing to do for a title is not shown.</p>
     <ul>
-      <li><strong>Settings.</strong> Quality, Server, Source, Speed, Picture, Skip by and Volume boost, each with its current value. The menu opens above its button.</li>
-      <li><strong>Audio and subtitles.</strong> Both in one menu, with Style (size, colour, background, font, height) and Timing under them. Viewers can upload an <code>.srt</code> or <code>.vtt</code> file.</li>
+      <li><strong>Settings.</strong> Four tiles show the current Quality, Server, Subtitles and Audio, and open their lists. Audio is dimmed when a title has one track. Below them: Source (when a server has more than one), Playback, Sleep timer, a Show subtitles switch and Subtitle style. The panel opens above its button.</li>
+      <li><strong>Playback.</strong> Speed (0.5 to 2×), Picture, Skip by (5, 10, 15 or 30 seconds) and Volume boost (2× or 3×, where the browser allows it) on one page.</li>
+      <li><strong>Sleep timer.</strong> Pauses the video after 15 minutes to 2 hours. It keeps counting into the next episode in the same tab. It does not stop a TV the viewer is casting to.</li>
+      <li><strong>Audio and subtitles.</strong> Both in one menu, with Style (size, colour, background, font, height) and Timing under them. Subtitles have one row per language with the number of files; picking a language lists its files. Viewers can upload an <code>.srt</code> or <code>.vtt</code> file.</li>
       <li><strong>Time.</strong> Watched on the left of the timeline, remaining on the right. A click on the remaining time shows the full length instead.</li>
       <li><strong>Picture.</strong> Fit shows the whole picture, Fill crops it to cover the player, Stretch distorts it to fill. The choice is remembered in the viewer's browser, so there is no parameter for it.</li>
       <li><strong>Server.</strong> A server picked by hand is remembered for that title and leads on its other episodes, so an anime watched in dub stays in dub. A failover is never remembered.</li>
@@ -667,7 +669,7 @@ https://embed.vidrift.net/embed/anilist/{anilist_id}/{episode}
       <thead><tr><th>Key</th><th>Does</th></tr></thead>
       <tbody>
         <tr><td><kbd>Space</kbd> <kbd>K</kbd></td><td>Play or pause</td></tr>
-        <tr><td><kbd>←</kbd> <kbd>→</kbd> or <kbd>J</kbd> <kbd>L</kbd></td><td style="white-space:normal">Back or forward, by the length set under Skip by (10 seconds by default)</td></tr>
+        <tr><td><kbd>←</kbd> <kbd>→</kbd> or <kbd>J</kbd> <kbd>L</kbd></td><td style="white-space:normal">Back or forward, by the length set under Settings, Playback, Skip by (10 seconds by default)</td></tr>
         <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Volume</td></tr>
         <tr><td><kbd>M</kbd></td><td>Mute</td></tr>
         <tr><td><kbd>C</kbd></td><td>Subtitles on or off</td></tr>
@@ -924,6 +926,8 @@ document.<span class="tk-fn">addEventListener</span>(<span class="tk-str">"fulls
     <h3>16 December 2026</h3>
     <ul>
       <li>New player design: one control row, one settings menu, an episode drawer beside the video. Every existing embed has it already; there is nothing to change on your side.</li>
+      <li>New settings panel: tiles for quality, server, subtitles and audio, all playback options on one page, and a sleep timer. Subtitles are grouped by language.</li>
+      <li>Phones have a mute button, beside full screen.</li>
       <li>New: <code>mobileSheets=fullscreen</code>, for menus that cover your page on upright phones.</li>
       <li><code>brand</code>, <code>caps</code> and <code>showTitle</code> no longer do anything. The title is always shown, labels are always in sentence case, and the loading screen carries <code>brandLogo</code>. URLs that still have them keep working.</li>
     </ul>
