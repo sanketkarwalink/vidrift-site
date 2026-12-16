@@ -15,12 +15,15 @@ Keep this public repository free of internal topology, origin credentials,
 signed playback URLs and account tokens. Use the existing deploy.sh for an
 intentional site release; documentation-only maintenance needs no player restart.
 
-## Landing page (2026-12-02)
+## The page (2026-12-16)
 
-`index.html` is the whole site (`deploy.sh` copies it to `/docs` and `/player`). The home page is: one headline, the real player
-with one panel beside it (tabs "Embed code" and "Customise"), six feature lines, the three URL shapes, four questions.
-The six demo titles in `PICKS` are ones BigBang holds at its best (Dune, Fight Club, Inception and The Rings of Power S1E1 in 4K;
-Game of Thrones and Attack on Titan in 1080p). The embed gives vidrift.net BigBang for exactly those ids (`DEMO_BIGBANG` in its
-`server.js`): change both lists together. A local preview (`python3 -m http.server`) never shows BigBang, because the grant goes
-to the vidrift.net host only.
+`index.html` is the whole site (`deploy.sh` copies it to `/docs` and `/player`); `img/` holds real screenshots of the player.
 
+- Home: one headline, the real player with one panel beside it (tabs "Embed code" and "Customise"), three player screenshots,
+  six feature lines, the URL shapes, a resume example, four questions. Same look as the player: Manrope, pills, dark solid panels.
+- Docs describe what the player does today. A player change that adds, removes or moves something updates the docs and the
+  "Changes" section in the same go, and the screenshots if it shows.
+- Demo titles are `PICKS`. All but Sintel must also be in `DEMO_BIGBANG` in the embed's `server.js`. Never a title on a takedown
+  list (7movies `content-blocklist.json`, the embed's `blocklist.json`).
+- The demo does not send `vidrift:nextup-info`: that would hide the player's own episode drawer. It follows `vidrift:episode`.
+- A local preview (`python3 -m http.server`) never shows BigBang, because the grant goes to the vidrift.net host only.
