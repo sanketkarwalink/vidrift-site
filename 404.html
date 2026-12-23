@@ -5,26 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not found — VidRift</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0f0f10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f0f10'/%3E%3Cpath d='M6.5 8h5.6l4 10.6L20 8h5.5l-7 16h-5z' fill='%23E50914'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#0c0c0e;--paper:#f4f3ef;--ink-2:#b7b4ae;--brand:#E50914}
+@font-face{font-family:Manrope;font-weight:400 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:400 700;font-display:swap;src:url(/fonts/space-grotesk-latin.woff2) format("woff2")}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--paper);font:400 16px/1.6 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:32px;-webkit-font-smoothing:antialiased}
-main{max-width:46ch}
-h1{font-weight:750;font-size:clamp(32px,4.4vw,46px);letter-spacing:-.04em;line-height:1.05;margin:0 0 12px}
-h1 em{font-style:normal;color:var(--brand)}
-p{color:var(--ink-2)}
-a{display:inline-flex;align-items:center;margin-top:24px;height:46px;padding:0 22px;border-radius:8px;background:var(--paper);color:var(--bg);text-decoration:none;font-weight:650;font-size:15px}
-a:hover{background:#fff}
+html{background:#0f0f10;color-scheme:dark}
+.amb{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.amb img{position:absolute;left:43%;top:43%;width:14%;height:14%;object-fit:cover;filter:blur(.75vmax) saturate(1.5) brightness(.36);transform:scale(10)}
+body{min-height:100vh;display:flex;flex-direction:column;padding:0 max(16px,4.5vw);color:#fff;font:500 16px/1.6 Manrope,sans-serif;-webkit-font-smoothing:antialiased}
+.logo{align-self:flex-start;font:700 26px/68px "Space Grotesk",sans-serif;letter-spacing:-.075em;color:#fff;text-decoration:none}
+main{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-bottom:16vh}
+h1{font:700 clamp(38px,5vw,72px)/1 "Space Grotesk",sans-serif;letter-spacing:-.055em}
+p{max-width:46ch;margin-top:16px;color:rgba(255,255,255,.76)}
+.btn{display:inline-flex;align-items:center;height:44px;margin-top:24px;padding:0 22px;border-radius:999px;background:#f3f0ea;color:#111;text-decoration:none;font-weight:700;font-size:15px}
+.btn:hover{background:#fff}
+:focus-visible{outline:2px solid #f3f0ea;outline-offset:3px;border-radius:999px}
 </style>
 </head>
 <body>
+<div class="amb" aria-hidden="true"><img alt="" src="https://image.tmdb.org/t/p/w300/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg"></div>
+<a class="logo" href="/" aria-label="VidRift home">VidRift</a>
 <main>
-  <h1>No such page<em>.</em></h1>
+  <h1>No such page</h1>
   <p>The embed API is still running. This URL just isn't part of it.</p>
-  <a href="/">Back to vidrift</a>
+  <a class="btn" href="/">Back to VidRift</a>
 </main>
 </body>
 </html>
