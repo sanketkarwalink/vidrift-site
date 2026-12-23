@@ -1107,14 +1107,14 @@ document.<span class="tk-fn">addEventListener</span>(<span class="tk-str">"fulls
 
   /* ══════════════════ the player + its options ════════════ */
   // Deliberately few. Ids, titles, art and season counts were read from TMDB, not remembered; a wrong id ships a demo
-  // that plays the wrong show. All but Sintel (an open-licence film) are titles BigBang holds, and the embed gives
-  // vidrift.net BigBang for exactly those ids (DEMO_BIGBANG in its server.js): change both lists together. Never a title on
+  // that plays the wrong show. Every one must be on Polaris or BigBang, which always lead on this page (isLandingPage in the
+  // embed's server.js; owner 2026-12-23): /api/boot with x-embed-parent: https://vidrift.net says which. Never a title on
   // the takedown lists (7movies content-blocklist.json, the embed's blocklist.json): Dune and Game of Thrones left 2026-12-16.
   // p: a poster without a title on it, for the upright card phones start with. Only the title shown first needs one.
   var PICKS = [
     { kind: 'movie', id: 27205, t: 'Inception', b: '/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg', p: '/wyMil0WQy0JhPVpWVfC6rRhKpTi.jpg', y: '2010' },
     { kind: 'movie', id: 550, t: 'Fight Club', b: '/c6OLXfKAk5BKeR6broC8pYiCquX.jpg', y: '1999' },
-    { kind: 'movie', id: 45745, t: 'Sintel', b: '/msqeiEyIRpPAtrCeRGFNZQ9tkJL.jpg', y: '2010' },
+    { kind: 'movie', id: 157336, t: 'Interstellar', b: '/8sNiAPPYU14PUepFNeSNGUTiHW.jpg', y: '2014' },
     { kind: 'tv', id: 84773, t: 'The Rings of Power', b: '/uVOcz7JBOuZxsx9IYpx6Ah174LX.jpg', y: '2022', s: 3 },
     { kind: 'anime', id: 1429, t: 'Attack on Titan', b: '/rqbCbjB19amtOtFQbb3K2lgm2zv.jpg', y: '2013', s: 4 },
     { kind: 'anime', id: 85937, t: 'Demon Slayer', b: '/nTvM4mhqNlHIvUkI1gVnW6XP7GG.jpg', y: '2019', s: 5 }

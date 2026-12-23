@@ -27,7 +27,8 @@ intentional site release; documentation-only maintenance needs no player restart
 - Phones start with an upright card (`p` in `PICKS`, a poster without a title); it takes the video's shape once it plays.
 - Docs describe what the player does today. A player change that adds, removes or moves something updates the docs and the
   "Changes" section in the same go, and the screenshots if it shows.
-- Demo titles are `PICKS`. All but Sintel must also be in `DEMO_BIGBANG` in the embed's `server.js`. Never a title on a takedown
+- Demo titles are `PICKS`. Every one must be on Polaris or BigBang, which always lead on this page (`isLandingPage` in the
+  embed's `server.js`). Never a title on a takedown
   list (7movies `content-blocklist.json`, the embed's `blocklist.json`).
 - The demo does not send `vidrift:nextup-info`: that would hide the player's own episode drawer. It follows `vidrift:episode`.
 - Local preview: `wrangler pages dev .` after copying `index.html` into `docs/` and `player/` as `deploy.sh` does. It never shows BigBang, because the grant goes to the vidrift.net host only.
